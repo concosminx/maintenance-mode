@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(docker build *)",
+      "PowerShell(docker run *)",
+      "PowerShell(docker rm -f mentenanta; docker build -t mentenanta \"C:\\\\Users\\\\cosmin.i\\\\Desktop\\\\Claude\" --quiet)",
+      "PowerShell(docker exec mentenanta *)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:9900/EXAM\" -UseBasicParsing | Select-Object StatusCode, Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:9900/examlogin\" -UseBasicParsing | Select-Object StatusCode, Content)",
+      "PowerShell(docker rm -f mentenanta; docker build -t mentenanta \"C:\\\\Users\\\\cosmin.i\\\\Desktop\\\\Claude\" --quiet; docker run -d --name mentenanta -p 9900:80 mentenanta)",
+      "WebFetch(domain:hub.docker.com)",
+      "Bash(docker rm *)",
+      "Bash(docker build *)",
+      "Bash(docker run *)",
+      "PowerShell(New-Item *)",
+      "WebFetch(domain:github.com)",
+      "PowerShell(docker rm -f maintenance-mode 2>$null; docker build -t maintenance-mode \"C:\\\\Users\\\\cosmin.i\\\\Desktop\\\\mentenanta\"; docker run -d --name maintenance-mode -p 19090:8080 --read-only --tmpfs /tmp --tmpfs /var/cache/nginx --tmpfs /var/run --security-opt no-new-privileges:true --cap-drop ALL maintenance-mode)"
+    ]
+  }
+}

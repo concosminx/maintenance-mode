@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentenanță / Maintenance</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CSS-only language switcher via hidden radio inputs */
+    #lang-ro, #lang-en { display: none; }
+
+    .page {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+    }
+
+    /* Language tabs */
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 40px;
+    }
+
+    .lang-switcher label {
+      padding: 6px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, color 0.2s;
+      user-select: none;
+    }
+
+    #lang-ro:checked ~ .page .lang-switcher label[for="lang-ro"],
+    #lang-en:checked ~ .page .lang-switcher label[for="lang-en"] {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    /* Card */
+    .container {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 56px 48px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 56px;
+      margin-bottom: 28px;
+      display: block;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    h1 {
+      color: #f1f5f9;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: #94a3b8;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* Progress bar */
+    .progress {
+      margin-top: 36px;
+      height: 3px;
+      background: #334155;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 60%;
+      background: linear-gradient(90deg, #3b82f6, #818cf8);
+      border-radius: 99px;
+      animation: progress 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes progress {
+      from { width: 30%; }
+      to   { width: 80%; }
+    }
+
+    /* Language content visibility */
+    .content { display: none; }
+
+    #lang-ro:checked ~ .page .ro-content,
+    #lang-en:checked ~ .page .en-content { display: block; }
+  </style>
+</head>
+<body>
+
+  <input type="radio" name="lang" id="lang-ro" checked>
+  <input type="radio" name="lang" id="lang-en">
+
+  <div class="page">
+    <div class="lang-switcher">
+      <label for="lang-ro">RO</label>
+      <label for="lang-en">EN</label>
+    </div>
+
+    <div class="container">
+      <span class="icon">🔧</span>
+
+      <div class="content ro-content">
+        <h1>Mentenanță în curs</h1>
+        <p>Platforma este temporar indisponibilă.<br>
+        Lucrăm pentru a reveni cât mai curând.<br>
+        Vă mulțumim pentru răbdare.</p>
+      </div>
+
+      <div class="content en-content">
+        <h1>Under Maintenance</h1>
+        <p>The platform is temporarily unavailable.<br>
+        We are working to restore access as soon as possible.<br>
+        Thank you for your patience.</p>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
