@@ -2,7 +2,7 @@
 
 Static maintenance page served by a hardened nginx container. Supports Romanian and English via a CSS-only language switcher.
 
-## Use published image (`concosminx/maintenance-mode`)
+## Use published image (concosminx/maintenance-mode)
 
 ### Linux
 
