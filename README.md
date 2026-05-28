@@ -20,8 +20,6 @@ docker pull concosminx/maintenance-mode
 docker run -d --name maintenance-mode -p 19090:8080 --read-only --tmpfs /tmp --tmpfs /var/cache/nginx --tmpfs /var/run --security-opt no-new-privileges:true --cap-drop ALL concosminx/maintenance-mode
 ```
 
-> Do **not** run from Git Bash on Windows — it converts `/tmp` to a Windows path and breaks `--tmpfs`.
-
 ## Build locally
 
 ### Linux
