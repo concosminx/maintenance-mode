@@ -1,0 +1,54 @@
+name: Smoke test
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Build image
+        run: docker build -t maintenance-mode .
+
+      - name: Start container
+        run: |
+          docker run -d \
+            --name maintenance-mode \
+            -p 19090:8080 \
+            --read-only \
+            --tmpfs /tmp \
+            --tmpfs /var/cache/nginx \
+            --tmpfs /var/run \
+            --security-opt no-new-privileges:true \
+            --cap-drop ALL \
+            maintenance-mode
+
+      - name: Wait for container to be ready
+        run: |
+          for i in $(seq 1 10); do
+            curl -sf http://localhost:19090 && break
+            echo "Attempt $i failed, retrying..."
+            sleep 1
+          done
+
+      - name: Check HTTP 200
+        run: |
+          STATUS=$(curl -o /dev/null -sw "%{http_code}" http://localhost:19090)
+          [ "$STATUS" = "200" ] || { echo "Expected 200, got $STATUS"; exit 1; }
+
+      - name: Check security headers
+        run: |
+          HEADERS=$(curl -sI http://localhost:19090)
+          echo "$HEADERS"
+          echo "$HEADERS" | grep -i "x-frame-options" || { echo "Missing X-Frame-Options"; exit 1; }
+          echo "$HEADERS" | grep -i "x-content-type-options" || { echo "Missing X-Content-Type-Options"; exit 1; }
+          echo "$HEADERS" | grep -i "content-security-policy" || { echo "Missing Content-Security-Policy"; exit 1; }
+          echo "$HEADERS" | grep -i "referrer-policy" || { echo "Missing Referrer-Policy"; exit 1; }
