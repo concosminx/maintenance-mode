@@ -38,3 +38,13 @@ http://localhost:19090
 | No Linux capabilities | `--cap-drop ALL` |
 | No privilege escalation | `--security-opt no-new-privileges:true` |
 | Security headers | X-Frame-Options, X-Content-Type-Options, CSP, Referrer-Policy |
+
+## Versioning
+
+To create and push a new tag:
+
+1. Decide on the tag name (e.g., `v1.0.0`).
+2. Run `git tag v1.0.0` to create the tag locally.
+3. Run `git push origin v1.0.0` to push it to the remote repository.
+
+> Note: Ensure you're on the `main` branch before tagging to avoid unintended commits.
